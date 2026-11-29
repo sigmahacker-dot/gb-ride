@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GB Ride — Admin Panel</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070a07;--card:#151a16;--card2:#1b211c;--line:rgba(255,255,255,.08);--txt:#f4f7f2;--mut:#93a195;--acc:#00e676;--red:#ff5a5a;--gold:#ffc542}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;padding:22px 16px 60px}
+h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--acc);color:#04140a;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:800}
+.btn{background:var(--acc);color:#04140a;border:0;border-radius:11px;padding:11px 18px;font-family:'Poppins';font-weight:600;font-size:14px;cursor:pointer}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.red{background:#e53935;color:#fff}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+input,select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:12px 14px;font-size:14.5px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px}
+.stat .v{font-family:'Poppins';font-size:23px;font-weight:700}
+.stat .l{font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);padding:8px;border-bottom:1px solid var(--line);font-size:11.5px}
+td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(0,230,118,.13);color:var(--acc)}
+.pill.y{background:rgba(255,197,66,.13);color:var(--gold)} .pill.r{background:rgba(255,90,90,.13);color:var(--red)} .pill.g{background:rgba(255,255,255,.09);color:var(--mut)}
+.mut{color:var(--mut)} .small{font-size:12px}
+#login{max-width:380px;margin:70px auto}
+.err{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap}
+</style></head>
+<body><div class="wrap">
+
+<div id="login" class="card">
+  <div class="top"><div class="logo">GB</div><div><h1 style="font-size:20px">GB Ride Admin</h1><div class="small mut">Bookings · Drivers · Verification</div></div></div>
+  <div style="display:grid;gap:10px">
+    <input id="lu" placeholder="Username" value="admin" autocomplete="username">
+    <input id="lp" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn" onclick="doLogin()">Login</button>
+    <div class="err" id="lerr"></div>
+  </div>
+</div>
+
+<div id="panel" style="display:none">
+  <div class="top">
+    <div class="logo">GB</div>
+    <div style="flex:1"><h1 style="font-size:21px">GB Ride — Admin Panel</h1><div class="small mut">Live data · auto-refresh 20s</div></div>
+    <button class="btn ghost sm" onclick="load()">Refresh</button>
+    <button class="btn ghost sm" onclick="logout()">Logout</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="card"><h3 style="margin-bottom:8px">Drivers</h3><div style="overflow-x:auto"><table id="drivers"></table></div></div>
+  <div class="card"><h3 style="margin-bottom:8px">Ride Requests / Bookings</h3><div style="overflow-x:auto"><table id="reqs"></table></div></div>
+  <div class="small mut">Driver suspend karne se wo nayi offers nahi bhej sakega. Delete permanent hai.</div>
+</div>
+
+</div>
+<script>
+const API = "https://tallu-broq-api.vercel.app/api/gbride";
+const pass = () => sessionStorage.getItem("gbride_pass") || "";
+const H = () => ({ "Content-Type": "application/json", "x-admin-pass": pass() });
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = n => "Rs " + Number(n || 0).toLocaleString("en-US");
+
+async function doLogin() {
+  const u = document.getElementById("lu").value.trim();
+  const p = document.getElementById("lp").value;
+  document.getElementById("lerr").textContent = "";
+  if (u !== "admin") { document.getElementById("lerr").textContent = "Username ghalat hai"; return; }
+  sessionStorage.setItem("gbride_pass", p);
+  const ok = await load();
+  if (!ok) { sessionStorage.removeItem("gbride_pass"); document.getElementById("lerr").textContent = "Password ghalat hai ya server band hai"; }
+}
+function logout() { sessionStorage.removeItem("gbride_pass"); location.reload(); }
+
+function pill(st) {
+  const cls = st === "PAID" || st === "COMPLETED" || st === "approved" ? "" : (st === "OPEN" || st === "CONFIRMED" || st === "STARTED" ? "y" : (st === "suspended" || st === "CANCELLED" ? "r" : "g"));
+  return '<span class="pill ' + cls + '">' + esc(st) + "</span>";
+}
+
+async function load() {
+  try {
+    const r = await fetch(API + "?action=admin", { headers: H() });
+    const j = await r.json();
+    if (!j.ok) return false;
+    document.getElementById("login").style.display = "none";
+    document.getElementById("panel").style.display = "block";
+    const s = j.stats;
+    document.getElementById("stats").innerHTML = [
+      ["Total Requests", s.totalRequests], ["Open Now", s.openNow], ["Active Trips", s.activeTrips],
+      ["Completed", s.completed], ["Total Drivers", s.totalDrivers], ["Total Users", s.totalUsers],
+      ["Earnings", money(s.earnings)],
+    ].map(([l, v]) => '<div class="stat"><div class="l">' + l + '</div><div class="v">' + v + "</div></div>").join("");
+
+    document.getElementById("drivers").innerHTML =
+      "<tr><th>Driver</th><th>Vehicle</th><th>CNIC</th><th>Status</th><th>Action</th></tr>" +
+      (j.drivers.length ? j.drivers.map(d =>
+        "<tr><td><b>" + esc(d.name) + "</b><br><span class='mut'>" + esc(d.phone) + "</span></td>" +
+        "<td>" + esc(d.vehicleType) + " · " + esc(d.vehicle) + "<br><span class='mut'>" + esc(d.plate) + "</span></td>" +
+        "<td>" + esc(d.cnic || "—") + "</td><td>" + pill(d.status) + "</td>" +
+        "<td><div class='rowbtns'>" +
+        (d.status === "suspended"
+          ? "<button class='btn sm' onclick=\"drvStatus('" + esc(d.phone) + "','approved')\">Approve</button>"
+          : "<button class='btn ghost sm' onclick=\"drvStatus('" + esc(d.phone) + "','suspended')\">Suspend</button>") +
+        "<button class='btn red sm' onclick=\"delDriver('" + esc(d.phone) + "')\">Delete</button>" +
+        "</div></td></tr>").join("") : "<tr><td colspan='5' class='mut'>Abhi koi driver register nahi</td></tr>");
+
+    document.getElementById("reqs").innerHTML =
+      "<tr><th>Route</th><th>Rider</th><th>Driver</th><th>Fare</th><th>Status</th><th>Action</th></tr>" +
+      (j.requests.length ? j.requests.map(r =>
+        "<tr><td><b>" + esc(r.pickup) + " → " + esc(r.drop) + "</b><br><span class='mut'>" + esc(r.vehicle) + " · " + (r.km || 0) + " km · " + new Date(r.createdAt).toLocaleString("en-GB") + "</span></td>" +
+        "<td>" + esc(r.riderName) + "<br><span class='mut'>" + esc(r.riderPhone) + "</span></td>" +
+        "<td>" + (r.driverName ? esc(r.driverName) + "<br><span class='mut'>" + esc(r.vehicleInfo) + "</span>" : "<span class='mut'>—</span>") + "</td>" +
+        "<td>" + money(r.finalFare || r.fareOffer) + (r.payMethod ? "<br><span class='mut'>" + esc(r.payMethod) + "</span>" : "") + "</td>" +
+        "<td>" + pill(r.status) + "</td>" +
+        "<td><button class='btn red sm' onclick=\"delReq('" + esc(r.id) + "')\">Delete</button></td></tr>").join("") : "<tr><td colspan='6' class='mut'>Abhi koi request nahi</td></tr>");
+    return true;
+  } catch (e) { return false; }
+}
+
+async function post(body) {
+  const r = await fetch(API, { method: "POST", headers: H(), body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!j.ok) alert(j.error || "Error");
+  load();
+}
+function drvStatus(phone, status) { post({ action: "adminDriverStatus", phone, status }); }
+function delDriver(phone) { if (confirm("Driver delete kar dun?")) post({ action: "adminDeleteDriver", phone }); }
+function delReq(id) { if (confirm("Request delete kar dun?")) post({ action: "adminDeleteRequest", id }); }
+
+if (pass()) load();
+setInterval(() => { if (pass() && document.getElementById("panel").style.display !== "none") load(); }, 20000);
+</script>
+</body></html>
