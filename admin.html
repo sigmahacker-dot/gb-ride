@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GB Ride — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v2.css"></head>
+<body><div class="dashstage"><div class="dash">
+  <div class="dashside">
+    <div class="dashlogo">
+      <svg width="27" height="32" viewBox="0 0 64 76">
+        <path d="M32 73C15.5 55.5 6.5 43.8 6.5 30a25.5 25.5 0 1 1 51 0c0 13.8-9 25.5-25.5 43Z" fill="rgba(0,230,118,.10)" stroke="#00e676" stroke-width="4"/>
+        <path d="M15 33.5 25.5 19l6.5 7.8L37 21l12 12.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="19.5" y="44" width="25" height="6.4" rx="2.6" fill="#00e676"/>
+      </svg>
+      <span>GB Ride<br><span class="small mut" style="font-family:'Inter';font-weight:400">Admin Panel</span></span>
+    </div>
+    <div class="navitem on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Dashboard</div>
+    <div class="navitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4m8-4v4"/></svg>Bookings</div>
+    <div class="navitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.4v6.2M4.2 16.5l5.4-2.6M19.8 16.5l-5.4-2.6"/></svg>Drivers</div>
+    <div class="navitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15.5 5.6 9.8A2.5 2.5 0 0 1 8 8h8a2.5 2.5 0 0 1 2.4 1.8L20 15.5M4 15.5h16M4 15.5V18m16-2.5V18"/><circle cx="7.4" cy="18.4" r="1.7"/><circle cx="16.6" cy="18.4" r="1.7"/></svg>Vehicles</div>
+    <div class="navitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M16 15h2"/></svg>Payments</div>
+    <div class="navitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14M12 17h.01"/></svg>Complaints</div>
+    <div class="navitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V10m5.3 9V5M14.6 19v-8M20 19V7" stroke-width="2.2"/></svg>Reports</div>
+    <div class="navitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3m0 12.4v3M2.8 12h3m12.4 0h3M5.5 5.5l2.1 2.1m8.8 8.8 2.1 2.1m0-13-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Settings</div>
+    <div class="navitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 20c1-3.2 3-4.7 5.5-4.7s4.5 1.5 5.5 4.7M16 5.6a3.4 3.4 0 0 1 0 6M17.8 15.7c1.4.7 2.3 2 2.8 4.3"/></svg>Admins</div>
+    <div style="flex:1"></div>
+    <div class="navitem" style="color:var(--txt)"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Online<span class="grow"></span><span class="avatar" style="width:30px;height:30px;font-size:11px">YR</span></div>
+  </div>
+
+  <div class="dashmain">
+    <div class="row">
+      <div class="grow"><h3 class="pop" style="font-size:20px;font-weight:700">Welcome Back, Admin</h3><div class="small mut">Here's what's happening in GB Ride today</div></div>
+      <div class="searchbar2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Search…</div>
+    </div>
+
+    <div class="dashstats">
+      <div class="stat"><div class="sic2" style="background:rgba(0,230,118,.13)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="1.9" stroke-linecap="round"><path d="M4 15.5 5.6 9.8A2.5 2.5 0 0 1 8 8h8a2.5 2.5 0 0 1 2.4 1.8L20 15.5M4 15.5h16M4 15.5V18m16-2.5V18"/><circle cx="7.4" cy="18.4" r="1.7"/><circle cx="16.6" cy="18.4" r="1.7"/></svg></div><div><div class="sl">Total Bookings</div><div class="sv2">8,430</div></div></div>
+      <div class="stat"><div class="sic2" style="background:rgba(88,150,255,.13)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#5896ff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.4v6.2M4.2 16.5l5.4-2.6M19.8 16.5l-5.4-2.6"/></svg></div><div><div class="sl">Total Drivers</div><div class="sv2">1,250</div></div></div>
+      <div class="stat"><div class="sic2" style="background:rgba(178,120,255,.13)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#b278ff" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 20c1-3.2 3-4.7 5.5-4.7s4.5 1.5 5.5 4.7M16 5.6a3.4 3.4 0 0 1 0 6M17.8 15.7c1.4.7 2.3 2 2.8 4.3"/></svg></div><div><div class="sl">Total Users</div><div class="sv2">12,800</div></div></div>
+      <div class="stat"><div class="sic2" style="background:rgba(255,197,66,.13)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffc542" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M16 15h2"/></svg></div><div><div class="sl">Total Earnings</div><div class="sv2">PKR 5.2M</div></div></div>
+    </div>
+
+    <div class="dashgrid">
+      <div class="dpanel">
+        <div class="row"><h4>Live Rides Map</h4><div class="grow"></div><span class="tagok">38 RIDES LIVE</span></div>
+        <svg viewBox="0 0 560 308" style="width:100%;margin-top:12px;border-radius:12px">
+          <rect width="560" height="308" fill="#0c120d"/>
+          <path d="M-10 90 L160 30 L300 100 L240 220 L60 260 L-10 200 Z" fill="#101810"/>
+          <path d="M420 -10 C 405 90 445 150 425 240 L430 318" stroke="#14313d" stroke-width="14" fill="none" opacity=".8"/>
+          <g stroke="#22301f" fill="none" stroke-linecap="round">
+            <path d="M-10 140 C120 120 300 150 570 110" stroke-width="9"/>
+            <path d="M70 -10 C90 90 60 190 110 318" stroke-width="8"/>
+            <path d="M-10 240 C140 215 340 250 570 205" stroke-width="7"/>
+            <path d="M250 -10 C260 80 230 170 290 318" stroke-width="6"/>
+          </g>
+          <path d="M110 218 C180 170 240 168 300 128" stroke="#00e676" stroke-width="3.5" fill="none" stroke-dasharray="1 8" stroke-linecap="round"/>
+          <g fill="#00e676"><circle cx="150" cy="120" r="6"/><circle cx="330" cy="180" r="6"/><circle cx="452" cy="96" r="6"/><circle cx="238" cy="252" r="6"/><circle cx="392" cy="238" r="6"/></g>
+          <g fill="none" stroke="#00e676" opacity=".4"><circle cx="150" cy="120" r="13"/><circle cx="330" cy="180" r="13"/><circle cx="452" cy="96" r="13"/><circle cx="238" cy="252" r="13"/><circle cx="392" cy="238" r="13"/></g>
+          <g transform="translate(300 104)"><path d="M0 22 C-9.5 12 -12.5 6 -12.5 0 A12.5 12.5 0 1 1 12.5 0 C12.5 6 9.5 12 0 22Z" fill="#ff5a5a"/><circle r="4.8" fill="#fff"/></g>
+          <text x="118" y="106" fill="#cfe3cf" font-size="11" font-weight="600" font-family="Inter">Gilgit</text>
+          <text x="312" y="90" fill="#f3d9d9" font-size="11" font-weight="600" font-family="Inter">Skardu</text>
+          <text x="428" y="262" fill="#9db89d" font-size="11" font-weight="600" font-family="Inter">Hunza</text>
+        </svg>
+        <div class="row small mut" style="margin-top:10px"><span><span style="color:var(--acc)">●</span> Live drivers</span><span style="margin-left:16px"><span class="red">●</span> Active drop-off</span><div class="grow"></div><span>Gilgit · Skardu · Hunza · Astore</span></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="dpanel">
+          <div class="row"><h4>Recent Bookings</h4><div class="grow"></div><span class="small acc" style="font-weight:600">View All ›</span></div>
+          <table class="dt">
+            <tr><th>User</th><th>Vehicle</th><th>Fare</th><th>Status</th></tr>
+            <tr><td><b>Ahmed Khan</b></td><td class="mut">Corolla</td><td>PKR 2,100</td><td><span class="pillst g">On Trip</span></td></tr>
+            <tr><td><b>Sara Malik</b></td><td class="mut">Alto</td><td>PKR 1,200</td><td><span class="pillst g">Completed</span></td></tr>
+            <tr><td><b>Usman Ali</b></td><td class="mut">Jeep</td><td>PKR 4,500</td><td><span class="pillst y">Pending</span></td></tr>
+            <tr><td><b>Fatima Noor</b></td><td class="mut">Corolla</td><td>PKR 1,850</td><td><span class="pillst g">Completed</span></td></tr>
+          </table>
+        </div>
+        <div class="dpanel">
+          <h4>Driver Verification</h4>
+          <div class="row" style="gap:11px;margin-top:12px">
+            <div class="avatar" style="width:42px;height:42px">BA</div>
+            <div class="grow"><b style="font-size:14px">Bilal Ahmad</b><div class="small mut">Suzuki Alto · Skardu</div>
+              <div class="small" style="margin-top:2px"><span class="acc" style="font-weight:700">✓ CNIC Verified</span> · <span class="acc" style="font-weight:700">✓ License</span></div></div>
+          </div>
+          <button class="btn" style="margin-top:13px;padding:11px;font-size:14px">Approve Driver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div></body></html>

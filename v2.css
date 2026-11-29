@@ -1,0 +1,87 @@
+/* GB Ride — Design v2 additions (per user reference boards) */
+
+/* ---------- logo lockup ---------- */
+.logobig{display:flex;flex-direction:column;align-items:center;text-align:center}
+.logoname{font-family:'Poppins';font-weight:800;font-size:40px;letter-spacing:.5px;line-height:1.05}
+.logoname b{color:var(--acc);font-weight:800}
+.logosub{font-family:'Poppins';font-weight:600;font-size:16.5px;color:#dbe7dc;margin-top:1px}
+.tagline{font-family:'Poppins';font-style:italic;font-weight:600;font-size:16px;color:#eaf5ea;margin-top:14px}
+.tagline b{color:var(--acc)}
+
+/* ---------- splash ---------- */
+.splashbg{position:absolute;inset:0}
+.splashcontent{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px}
+.featrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.featpill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600}
+
+/* ---------- login ---------- */
+.phonefield{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px}
+.phonefield .cc{font-family:'Poppins';font-weight:700;font-size:16px;color:var(--acc);border-right:1px solid var(--line);padding-right:11px}
+.phonefield .ph{font-size:16px;color:var(--mut)}
+.langrow{display:flex;gap:8px}
+.langchip{flex:1;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:11px 4px;font-weight:600;font-size:13.5px}
+.langchip.on{border-color:var(--acc);background:rgba(0,230,118,.1);color:var(--acc)}
+.divider{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12px;margin:18px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---------- vehicle grid (booking) ---------- */
+.vehgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.vtile{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 4px 10px;text-align:center}
+.vtile .vn{font-family:'Poppins';font-weight:600;font-size:12.5px;margin-top:6px;line-height:1.25}
+.vtile .vp{font-size:11px;color:var(--mut);margin-top:1px}
+.vtile.on{border-color:var(--acc);background:rgba(0,230,118,.08)}
+.vtile.on .vp{color:var(--acc)}
+
+/* ---------- fare options (radio cards) ---------- */
+.fareopt{display:flex;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:15px;align-items:flex-start}
+.fareopt.on{border-color:var(--acc);background:rgba(0,230,118,.06)}
+.radio{width:21px;height:21px;border-radius:50%;border:2px solid #3a4a3c;flex:none;margin-top:2px;position:relative}
+.fareopt.on .radio{border-color:var(--acc)}
+.fareopt.on .radio::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--acc)}
+.fareopt .ft{font-family:'Poppins';font-weight:600;font-size:15px}
+.fareopt .fp{font-family:'Poppins';font-weight:700;font-size:19px;color:var(--acc)}
+.stepper{display:flex;align-items:center;gap:13px;margin-top:9px}
+.stepper .sb{width:36px;height:36px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--acc);font-size:19px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.stepper .sv{font-family:'Poppins';font-weight:700;font-size:19px}
+
+/* ---------- payment rows ---------- */
+.payrow{display:flex;align-items:center;gap:13px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:10px}
+.payrow.on{border-color:var(--acc);background:rgba(0,230,118,.05)}
+.payico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:800;font-size:12px;flex:none;color:#fff}
+.paycheck{width:24px;height:24px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+
+/* ---------- trip actions ---------- */
+.sosbtn{display:flex;align-items:center;justify-content:center;gap:7px;background:#e53935;color:#fff;font-family:'Poppins';font-weight:700;font-size:14.5px;border:0;border-radius:14px;padding:13px;flex:1;box-shadow:0 10px 22px rgba(229,57,53,.3)}
+.sharebtn{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-family:'Poppins';font-weight:600;font-size:14.5px;border-radius:14px;padding:13px;flex:1.4}
+
+/* ---------- driver app ---------- */
+.declinebtn{display:flex;align-items:center;justify-content:center;gap:7px;background:#e53935;color:#fff;font-family:'Poppins';font-weight:700;font-size:15px;border:0;border-radius:14px;padding:14px;flex:1}
+.acceptbtn{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--acc);color:var(--acc-dark);font-family:'Poppins';font-weight:700;font-size:15px;border:0;border-radius:14px;padding:14px;flex:1;box-shadow:0 10px 24px rgba(0,230,118,.25)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:46px;margin-top:10px}
+.bars i{flex:1;background:linear-gradient(180deg,#00e676,#0a7a41);border-radius:5px 5px 2px 2px;display:block}
+.bars i.dim{background:#22301f}
+
+/* ---------- admin dashboard ---------- */
+.dashstage{display:flex;align-items:flex-start;justify-content:center;padding:26px 10px;background:radial-gradient(800px 400px at 85% -5%, rgba(0,230,118,.07), transparent 60%), var(--bg);min-height:100vh}
+.dash{width:1180px;background:#0a0e0b;border:1px solid #232b23;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);display:flex;min-height:760px}
+.dashside{width:216px;flex:none;background:#0d120e;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:3px}
+.dashlogo{display:flex;align-items:center;gap:9px;font-family:'Poppins';font-weight:700;font-size:16.5px;padding:2px 8px 18px}
+.navitem{display:flex;align-items:center;gap:11px;padding:10.5px 12px;border-radius:11px;font-size:13.5px;font-weight:500;color:var(--mut)}
+.navitem.on{background:var(--acc);color:var(--acc-dark);font-weight:700}
+.dashmain{flex:1;padding:22px 24px;min-width:0}
+.dashstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;display:flex;gap:13px;align-items:center}
+.stat .sic2{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.stat .sv2{font-family:'Poppins';font-weight:700;font-size:20px;line-height:1.1}
+.stat .sl{font-size:11.5px;color:var(--mut)}
+.dashgrid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;margin-top:14px}
+.dpanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dpanel h4{font-family:'Poppins';font-size:14.5px;font-weight:600}
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+table.dt th{text-align:left;color:var(--mut);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line);font-size:11.5px}
+table.dt td{padding:9.5px 8px;border-bottom:1px solid rgba(255,255,255,.045)}
+.pillst{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700}
+.pillst.g{background:rgba(0,230,118,.14);color:var(--acc)}
+.pillst.y{background:rgba(255,197,66,.14);color:var(--gold)}
+.searchbar2{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;color:var(--mut);font-size:13px;width:300px}
+.slot.wide iframe{width:1204px;height:830px}
